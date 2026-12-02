@@ -10,6 +10,12 @@
 	"workers_dev": true,
 	// Passwordless try-sandbox. Persistent product demo stays on freeform-demo
 	// / emdash.solspace.net — do not point a shared production domain here.
+	"routes": [
+		{
+			"pattern": "test.emdash.solspace.net",
+			"custom_domain": true
+		}
+	],
 	"d1_databases": [
 		{
 			// Kept for tooling that expects DB; playground sessions use PLAYGROUND_DB.

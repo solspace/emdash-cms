@@ -28,7 +28,7 @@ const EMAIL_REPLY_TO =
 const IS_PLAYGROUND = process.env.FREEFORM_PLAYGROUND === "1";
 const PLAYGROUND_SITE_URL =
   process.env.FREEFORM_PLAYGROUND_URL?.trim() ||
-  "https://freeform-playground.mitchell-2e0.workers.dev";
+  "https://test.emdash.solspace.net";
 const DEMO_SITE_URL = "https://emdash.solspace.net";
 
 const CMS_ROOT = path.dirname(fileURLToPath(import.meta.url));

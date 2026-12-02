@@ -4,7 +4,7 @@ Public reference site showing how to run **[EmDash](https://emdashcms.com)** wit
 
 The front end is a **Solspace Freeform product demo** (same idea as [demo.solspace.com](https://demo.solspace.com) for Craft) — try forms, AI chat intake, submissions, and theming without a fictional brand story.
 
-**Passwordless builder sandbox:** [Try Freeform playground](https://freeform-playground.mitchell-2e0.workers.dev/playground) — ephemeral EmDash session with Freeform already installed (no login). Live form demos stay on [emdash.solspace.net](https://emdash.solspace.net).
+**Passwordless builder sandbox:** [Try Freeform playground](https://test.emdash.solspace.net/playground) — ephemeral EmDash session with Freeform already installed (no login). Live form demos stay on [emdash.solspace.net](https://emdash.solspace.net).
 
 | Piece | Role |
 | --- | --- |
