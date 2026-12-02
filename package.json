@@ -32,8 +32,10 @@
     "dev:astro": "astro dev --host 127.0.0.1 --port 4321",
     "freeform:sync": "node scripts/sync-freeform.mjs --build --clean",
     "build": "astro build",
+    "build:playground": "FREEFORM_PLAYGROUND=1 astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
+    "deploy:playground": "FREEFORM_PLAYGROUND=1 astro build && wrangler deploy -c dist/server/wrangler.json",
     "typecheck": "astro check"
   },
   "engines": {

@@ -4,6 +4,8 @@ Public reference site showing how to run **[EmDash](https://emdashcms.com)** wit
 
 The front end is a **Solspace Freeform product demo** (same idea as [demo.solspace.com](https://demo.solspace.com) for Craft) — try forms, AI chat intake, submissions, and theming without a fictional brand story.
 
+**Passwordless builder sandbox:** [Try Freeform playground](https://freeform-playground.mitchell-2e0.workers.dev/playground) — ephemeral EmDash session with Freeform already installed (no login). Live form demos stay on [emdash.solspace.net](https://emdash.solspace.net).
+
 | Piece | Role |
 | --- | --- |
 | **EmDash** | Headless CMS (Astro + Cloudflare) |
@@ -162,6 +164,7 @@ scripts/                  Optional local Freeform sync (maintainers)
 | `pnpm freeform:sync` | Rebuild/sync local Freeform + clear Vite cache |
 | `pnpm build` | Production build |
 | `pnpm deploy` | Build and deploy with Wrangler |
+| `pnpm deploy:playground` | Deploy passwordless Freeform try-sandbox (`/playground`) |
 
 ---
 

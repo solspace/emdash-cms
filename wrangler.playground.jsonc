@@ -1,0 +1,66 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "freeform-playground",
+	"account_id": "2e0ac5c0483744f63ea00a900a171586",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-02-24",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": true,
+	// Passwordless try-sandbox. Persistent product demo stays on freeform-demo
+	// / emdash.solspace.net — do not point a shared production domain here.
+	"d1_databases": [
+		{
+			// Kept for tooling that expects DB; playground sessions use PLAYGROUND_DB.
+			"binding": "DB",
+			"database_name": "freeform-demo",
+			"database_id": "65cc710d-13bc-4e6a-bec8-5d03257b7fcf"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "MEDIA",
+			"bucket_name": "freeform-demo-media"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "SESSION",
+			"id": "47a44950593f49e3979559f2067ebbee"
+		}
+	],
+	"services": [
+		{
+			"binding": "SELF",
+			"service": "freeform-playground"
+		}
+	],
+	"send_email": [
+		{
+			"name": "EMAIL"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "PLAYGROUND_DB",
+				"class_name": "EmDashPreviewDB"
+			},
+			{
+				"name": "EMDASH_ROOMS",
+				"class_name": "EmDashRoom"
+			}
+		]
+	},
+	"exports": {
+		"EmDashPreviewDB": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		},
+		"EmDashRoom": {
+			"type": "durable-object",
+			"storage": "sqlite"
+		}
+	}
+}

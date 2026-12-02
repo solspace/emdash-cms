@@ -2,7 +2,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
-import { d1, r2, sandbox } from "@emdash-cms/cloudflare";
+import {
+  d1,
+  playgroundDatabase,
+  r2,
+  sandbox,
+} from "@emdash-cms/cloudflare";
 import { cloudflareEmail } from "@emdash-cms/cloudflare/plugins";
 import { defineConfig } from "astro/config";
 import emdash from "emdash/astro";
@@ -18,6 +23,13 @@ const EMAIL_FROM_NAME =
   process.env.FREEFORM_EMAIL_FROM_NAME?.trim() || "Freeform Demo";
 const EMAIL_REPLY_TO =
   process.env.FREEFORM_EMAIL_REPLY_TO?.trim() || "hello@solspace.com";
+
+/** Ephemeral passwordless admin sandbox (separate Worker from the live demo). */
+const IS_PLAYGROUND = process.env.FREEFORM_PLAYGROUND === "1";
+const PLAYGROUND_SITE_URL =
+  process.env.FREEFORM_PLAYGROUND_URL?.trim() ||
+  "https://freeform-playground.mitchell-2e0.workers.dev";
+const DEMO_SITE_URL = "https://emdash.solspace.net";
 
 const CMS_ROOT = path.dirname(fileURLToPath(import.meta.url));
 const FREEFORM_ROOT = path.resolve(CMS_ROOT, "../freeform");
@@ -72,7 +84,11 @@ function sharedAdminDeps() {
 
 export default defineConfig({
   output: "server",
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    configPath: IS_PLAYGROUND
+      ? "./wrangler.playground.jsonc"
+      : "./wrangler.jsonc",
+  }),
   image: {
     layout: "constrained",
     responsiveStyles: true,
@@ -80,11 +96,21 @@ export default defineConfig({
   integrations: [
     react(),
     emdash({
-      database: d1({ binding: "DB", session: "auto" }),
+      database: IS_PLAYGROUND
+        ? playgroundDatabase({ binding: "PLAYGROUND_DB" })
+        : d1({ binding: "DB", session: "auto" }),
       storage: r2({ binding: "MEDIA" }),
       // Public origin for email links (recovery, invites, magic links), passkeys,
       // CSRF, etc. Overrides the old emdash.marsroversupply.com value left in DB.
-      siteUrl: "https://emdash.solspace.net",
+      siteUrl: IS_PLAYGROUND ? PLAYGROUND_SITE_URL : DEMO_SITE_URL,
+      ...(IS_PLAYGROUND
+        ? {
+            playground: {
+              middlewareEntrypoint:
+                "@emdash-cms/cloudflare/db/playground-middleware",
+            },
+          }
+        : {}),
       // Enables LOADER sandbox only when wrangler.jsonc has worker_loaders
       // (Workers Paid). Free plans get a build warning and trusted plugins only.
       sandboxRunner: sandbox(),

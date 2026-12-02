@@ -7,6 +7,7 @@ export const prerender = false;
  */
 import { env } from "cloudflare:workers";
 import { fetchDemoForms } from "../lib/demo-forms";
+import { FREEFORM_PLAYGROUND_ENTRY } from "../lib/playground";
 import DemoShell from "../layouts/DemoShell.astro";
 
 const fetcher = (env as any).SELF ?? globalThis;
@@ -40,6 +41,13 @@ const navSentence = forms.length > 0
 			<p>
 				Select any demo form below to test live validation, honeypot spam protection,
 				and email notifications. Each form runs on its own dedicated page.
+			</p>
+			<p class="freeform-playground-cta">
+				<a href={FREEFORM_PLAYGROUND_ENTRY} class="playground-try-btn">
+					Try the Freeform builder
+					<span aria-hidden="true">→</span>
+				</a>
+				<span class="playground-try-note">No signup — ephemeral EmDash playground with Freeform preinstalled</span>
 			</p>
 		</header>
 
@@ -96,6 +104,40 @@ const navSentence = forms.length > 0
 </DemoShell>
 
 <style>
+	.freeform-playground-cta {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.55rem;
+		margin: 1.35rem 0 0;
+	}
+
+	.playground-try-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.7rem 1.1rem;
+		border-radius: 999px;
+		background: #38bdf8;
+		color: #0b1220;
+		font-weight: 650;
+		font-size: 0.95rem;
+		text-decoration: none;
+		transition: transform 0.15s ease, background 0.15s ease;
+	}
+
+	.playground-try-btn:hover {
+		background: #7dd3fc;
+		transform: translateY(-1px);
+	}
+
+	.playground-try-note {
+		color: rgba(226, 232, 240, 0.72);
+		font-size: 0.85rem;
+		line-height: 1.4;
+		max-width: 34rem;
+	}
+
 	.freeform-landing-container {
 		max-width: 960px;
 		margin: 0 auto;
