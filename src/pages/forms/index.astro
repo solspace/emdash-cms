@@ -1,12 +1,15 @@
 ---
 import { env } from "cloudflare:workers";
-import { fetchDemoForms } from "../../lib/demo-forms";
+import { fetchGalleryForms } from "../../lib/demo-forms";
 import DemoShell from "../../layouts/DemoShell.astro";
 
 export const prerender = false;
 
 const fetcher = (env as any).SELF ?? globalThis;
-const forms = await fetchDemoForms(Astro.url.origin, fetcher);
+const forms = await fetchGalleryForms(Astro.url.origin, fetcher, {
+	request: Astro.request,
+	locals: Astro.locals,
+});
 const formCount = forms.length;
 ---
 

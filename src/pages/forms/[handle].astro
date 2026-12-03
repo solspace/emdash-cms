@@ -6,7 +6,7 @@ export const prerender = false;
  * Features active form card + Available Forms cards in footer.
  */
 import { env } from "cloudflare:workers";
-import { fetchDemoForms, fetchPublicForm } from "../../lib/demo-forms";
+import { fetchGalleryForms, fetchPublicForm } from "../../lib/demo-forms";
 import DemoShell from "../../layouts/DemoShell.astro";
 import { FreeformForm } from "@solspace/freeform-astro/components";
 
@@ -16,9 +16,10 @@ if (!handle || typeof handle !== "string") {
 }
 
 const fetcher = (env as any).SELF ?? globalThis;
+const session = { request: Astro.request, locals: Astro.locals };
 const [formMeta, forms] = await Promise.all([
-	fetchPublicForm(Astro.url.origin, fetcher, handle),
-	fetchDemoForms(Astro.url.origin, fetcher),
+	fetchPublicForm(Astro.url.origin, fetcher, handle, session),
+	fetchGalleryForms(Astro.url.origin, fetcher, session),
 ]);
 
 if (!formMeta) {

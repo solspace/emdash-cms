@@ -105,9 +105,15 @@ export default defineConfig({
       siteUrl: IS_PLAYGROUND ? PLAYGROUND_SITE_URL : DEMO_SITE_URL,
       ...(IS_PLAYGROUND
         ? {
-            playground: {
-              middlewareEntrypoint:
-                "@emdash-cms/cloudflare/db/playground-middleware",
+			playground: {
+              // Local wrapper: stock playground user lacks createdAt, which
+              // crashes private plugin routes (toRouteCallerInfo → 302 /404).
+              // Absolute path required — playground entrypoints are not
+              // resolved relative to the project root.
+              middlewareEntrypoint: path.join(
+                CMS_ROOT,
+                "src/playground-middleware.ts",
+              ),
             },
           }
         : {}),

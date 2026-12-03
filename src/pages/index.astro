@@ -6,12 +6,15 @@ export const prerender = false;
  * Each form opens on its own dedicated separate page (/forms/[handle]).
  */
 import { env } from "cloudflare:workers";
-import { fetchDemoForms } from "../lib/demo-forms";
+import { fetchGalleryForms } from "../lib/demo-forms";
 import { FREEFORM_PLAYGROUND_ENTRY } from "../lib/playground";
 import DemoShell from "../layouts/DemoShell.astro";
 
 const fetcher = (env as any).SELF ?? globalThis;
-const forms = await fetchDemoForms(Astro.url.origin, fetcher);
+const forms = await fetchGalleryForms(Astro.url.origin, fetcher, {
+	request: Astro.request,
+	locals: Astro.locals,
+});
 
 const formLinks = forms
 	.map(
@@ -107,7 +110,8 @@ const navSentence = forms.length > 0
 	.freeform-playground-cta {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
+		align-items: center;
+		text-align: center;
 		gap: 0.55rem;
 		margin: 1.35rem 0 0;
 	}
